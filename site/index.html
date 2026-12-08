@@ -110,8 +110,12 @@
         </div>
 
         <div class="card" id="form-card">
-          <!-- TODO(user): set data-endpoint to the form service URL once the submission email is chosen. -->
-          <form id="contact-form" action="" method="post" novalidate data-endpoint="" aria-describedby="form-intro">
+          <!-- Submissions are handled by Netlify Forms (see Forms in the Netlify dashboard). -->
+          <form id="contact-form" name="contact" action="/" method="post" novalidate data-netlify="true" netlify-honeypot="bot-field" data-endpoint="/" aria-describedby="form-intro">
+            <input type="hidden" name="form-name" value="contact">
+            <input type="hidden" name="subject" value="New help request from the OneClickHelp website">
+            <p hidden><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
             <div class="error-summary" id="error-summary" tabindex="-1" aria-labelledby="error-summary-title" hidden>
               <h3 id="error-summary-title">Please fix the following before sending:</h3>
               <ul id="error-list"></ul>

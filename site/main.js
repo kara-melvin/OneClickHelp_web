@@ -120,8 +120,9 @@
     try {
       const res = await fetch(endpoint, {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(form),
+        // Netlify Forms requires a URL-encoded body (JSON is not supported).
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString(),
       });
       if (!res.ok) throw new Error("HTTP " + res.status);
       status.textContent = "";
