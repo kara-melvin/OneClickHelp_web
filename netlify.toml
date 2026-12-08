@@ -1,0 +1,6 @@
+# OneClickHelp is a plain static site (HTML, CSS and vanilla JS) with no
+# framework, package manager or build step. Netlify publishes the files in
+# `site/` exactly as they are in the repository.
+[build]
+  publish = "site"
+  command = ""
