@@ -1,0 +1,380 @@
+/* OneClickHelp · Direction A "Golden Hour"
+   Accessibility targets: WCAG 2.2 AA throughout, AAA (7:1) contrast for text.
+   All sizes are in rem so the visitor's own browser text-size setting is respected. */
+
+:root {
+  --navy: #1c2140;        /* ink and dark sections */
+  --navy-deep: #12183a;   /* hero overlay base */
+  --paper: #fbf7f3;       /* light background */
+  --lilac: #f1e9f1;       /* card fill on paper */
+  --peach: #f0a46c;       /* button fill (navy text on it: 7.7:1) */
+  --peach-light: #ffd9bb; /* headings on navy (12:1) */
+  --mist: #e6e3f3;        /* body text on navy (11:1) */
+  --rust: #8a4316;        /* icons and accents on paper */
+  --muted: #474b66;       /* secondary text on paper (7.9:1) */
+  --border: #6e6a85;      /* input borders (5:1 on white) */
+  --error: #a01818;       /* error text on white (7.3:1) */
+  --focus: #1c2140;       /* focus ring on light areas */
+  --focus-halo: #fbf7f3;  /* gap between ring and element */
+
+  --font-body: "Atkinson Hyperlegible", "Verdana", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Young Serif", "Georgia", serif;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --radius: 1rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 125%; /* 20px at the browser's default; grows with the visitor's setting */
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+[hidden] { display: none !important; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+
+.wrap {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+/* Focus: a thick ring that is visible on every background */
+:focus-visible {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.2rem;
+  box-shadow: 0 0 0 0.45rem var(--focus-halo);
+  border-radius: 0.3rem;
+}
+/* Dark areas get a light ring; the white form card goes back to a dark one */
+.site-header, .hero, .contact { --focus: var(--peach-light); --focus-halo: var(--navy); }
+.card { --focus: var(--navy); --focus-halo: #fff; }
+
+/* Skip link: hidden until focused, then large and obvious */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  z-index: 100;
+  background: var(--peach);
+  color: var(--navy);
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.6rem;
+  text-decoration: none;
+}
+.skip-link:focus { top: 1rem; }
+
+/* Placeholder for content the owner still has to supply */
+.todo {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.8em;
+  font-weight: 700;
+  background: #fff3b0;
+  color: #3d3000;
+  border: 2px dashed #8a6d00;
+  border-radius: 0.3rem;
+  padding: 0 0.3em;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;          /* 60px */
+  padding: 0.6rem 1.5rem;
+  border: 2px solid transparent; /* shows up in Windows high contrast mode */
+  border-radius: 0.75rem;
+  background: var(--peach);
+  color: var(--navy);
+  font: 700 1.05rem/1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn svg { width: 1.1rem; height: 1.1rem; flex: none; }
+.btn:hover { background: #f5b88a; text-decoration: underline; }
+.btn[aria-disabled="true"] { cursor: progress; }
+
+/* ---------- Header ---------- */
+/* A normal bar in the page flow, so it can grow taller with zoom without covering anything */
+.site-header {
+  background: var(--navy-deep);
+  color: #fff;
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding-block: 1rem;
+}
+.brand { font-family: var(--font-display); font-size: 1.3rem; }
+/* Solid background: this link sits over the brightest part of the sky on wide screens */
+.header-link {
+  font-weight: 700;
+  min-height: 2.4rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--navy);
+  color: #fff;
+  border: 2px solid var(--peach-light);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  color: #fff;
+  padding-bottom: var(--space-4);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--navy-deep);
+  /* slanted bottom edge follows the angle of the canal bank */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 11vw), 0 100%);
+}
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+/* Dark wash behind the text: at least 80% navy everywhere text can sit, so white text
+   keeps 9:1 contrast or better even over the brightest part of the photo. */
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    rgba(18, 24, 58, 0.86) 0%,
+    rgba(18, 24, 58, 0.80) 70%,
+    rgba(18, 24, 58, 0.15) 92%,
+    rgba(18, 24, 58, 0) 100%);
+}
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: var(--space-4);
+  align-items: end;
+  padding-top: 3.5rem;
+}
+.hero-copy {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 34rem;
+  padding-bottom: var(--space-5);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.eyebrow {
+  color: var(--peach-light);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hero h1 { font-size: clamp(2.1rem, 1.3rem + 3.2vw, 3.6rem); }
+.lede { font-size: 1.15rem; }
+.who { color: var(--mist); }
+.hero .btn { text-shadow: none; }
+
+.portrait {
+  margin: 0;
+  justify-self: end;
+  width: min(18rem, 100%);
+  aspect-ratio: 2 / 3;
+  border-radius: 999px 999px 1rem 1rem;
+  overflow: hidden;
+  border: 0.4rem solid var(--paper);
+  background: #dcd4ec;
+  box-shadow: 0 1.5rem 3rem -1rem rgba(10, 10, 40, 0.6);
+  transform: translateY(4rem);
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+
+/* ---------- Why ---------- */
+.why { padding-block: 7rem var(--space-4); }
+.why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+.why h2 { font-size: 2rem; }
+.why-body { display: grid; gap: var(--space-2); max-width: 36rem; font-size: 1.1rem; }
+.why blockquote {
+  margin: var(--space-1) 0 0;
+  padding-left: 1rem;
+  border-left: 0.25rem solid var(--rust);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+/* ---------- Services ---------- */
+.services { padding-block: var(--space-4) var(--space-5); }
+.services h2 { font-size: 1.8rem; margin-bottom: var(--space-3); }
+.service-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-2);
+}
+.service-list li {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  gap: 0.2rem var(--space-2);
+  align-content: start;
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius);
+  background: var(--lilac);
+}
+.service-list svg {
+  grid-row: span 2;
+  width: 2rem;
+  height: 2rem;
+  fill: none;
+  stroke: var(--rust);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.service-list h3 { font-family: var(--font-body); font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+.service-list p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.service-list .small-job { background: transparent; border: 2px dashed var(--border); }
+
+/* ---------- Contact ---------- */
+.contact {
+  background: var(--navy);
+  color: #fff;
+  clip-path: polygon(0 6vw, 100% 0, 100% 100%, 0 100%);
+  padding-block: calc(var(--space-5) + 6vw) var(--space-5);
+}
+.contact:focus { outline: none; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+.contact-intro { display: grid; gap: var(--space-2); color: var(--mist); }
+.contact h2 { font-size: 2.1rem; color: var(--peach-light); }
+.small { font-size: 0.9rem; }
+
+.card {
+  background: #fff;
+  color: var(--navy);
+  border-radius: 1.25rem;
+  padding: var(--space-4) var(--space-3);
+  border: 2px solid transparent;
+}
+form { display: grid; gap: var(--space-3); }
+.field { display: grid; gap: 0.35rem; min-width: 0; }
+label, legend { font-weight: 700; font-size: 1.05rem; }
+.req { font-weight: 400; color: var(--muted); }
+.hint { color: var(--muted); font-size: 0.95rem; }
+input, textarea {
+  width: 100%;
+  font: 400 1rem/1.4 var(--font-body);
+  color: var(--navy);
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 0.6rem;
+  padding: 0.7rem 0.8rem;
+  min-height: 3rem;
+}
+textarea { resize: vertical; min-height: 9rem; }
+input:focus-visible, textarea:focus-visible { border-color: var(--navy); }
+
+fieldset.reach { border: 0; margin: 0; padding: 0; display: grid; gap: 0.35rem; min-width: 0; }
+fieldset.reach legend { padding: 0; margin-bottom: 0.35rem; }
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-2);
+  margin-top: 0.5rem;
+}
+.pair label { font-size: 1rem; }
+
+/* Errors: shown in words, with an icon, a thick left bar and a red border, never by colour alone */
+.error { color: var(--error); font-weight: 700; font-size: 0.95rem; display: flex; gap: 0.4rem; align-items: start; }
+.error::before { content: "!"; flex: none; display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--error); color: #fff; font-size: 0.8rem; margin-top: 0.15rem; }
+.has-error { border-left: 0.3rem solid var(--error); padding-left: 0.8rem; }
+.has-error input[aria-invalid="true"], .has-error textarea[aria-invalid="true"] { border-color: var(--error); border-width: 3px; }
+
+.error-summary {
+  border: 3px solid var(--error);
+  border-radius: 0.75rem;
+  padding: var(--space-2) var(--space-3);
+}
+.error-summary h3 { font-family: var(--font-body); font-weight: 700; font-size: 1.05rem; color: var(--error); margin-bottom: 0.4rem; }
+.error-summary ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.3rem; }
+.error-summary a { color: var(--error); font-weight: 700; }
+
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.form-foot .small { color: var(--muted); flex: 1 1 12rem; }
+.form-status:empty { display: none; }
+.form-status { font-weight: 700; }
+
+.sent { display: grid; gap: var(--space-2); }
+.sent h3 { font-size: 1.6rem; }
+.sent:focus { outline: none; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--navy); color: var(--mist); padding-block: var(--space-3); font-size: 0.9rem; }
+
+/* ---------- Narrow screens and high zoom ---------- */
+@media (max-width: 52rem) {
+  .hero-grid, .why-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid { padding-top: 2.5rem; gap: var(--space-3); }
+  .hero-copy { padding-bottom: 0; }
+  .hero-bg { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18vw), 0 100%); }
+  .hero-bg::after { background: rgba(18, 24, 58, 0.82); }
+  .portrait { justify-self: center; width: min(14rem, 75%); transform: translateY(2.5rem); }
+  .why { padding-top: 5rem; }
+  .card { padding: var(--space-3) var(--space-2); }
+}
+
+/* ---------- Visitor preferences ---------- */
+@media (prefers-contrast: more) {
+  .hero-bg::after { background: var(--navy-deep); }
+  .hero-copy { text-shadow: none; }
+  .hint, .req, .service-list p, .form-foot .small { color: var(--navy); }
+  input, textarea { border-color: var(--navy); }
+}
+@media (forced-colors: active) {
+  .hero-bg::after { background: Canvas; }
+  .btn, .card, .error-summary { border-color: ButtonText; }
+  .error::before { forced-color-adjust: none; background: Mark; color: MarkText; }
+  .service-list svg { stroke: CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
