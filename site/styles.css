@@ -268,7 +268,7 @@ a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 0.
 }
 .service-list h3 { font-family: var(--font-body); font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
 .service-list p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
-.service-list .small-job { background: transparent; border: 2px dashed var(--border); }
+.service-list .small-job { grid-column: 1 / -1; background: transparent; border: 2px dashed var(--border); }
 
 /* ---------- Contact ---------- */
 .contact {
