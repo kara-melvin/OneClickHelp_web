@@ -122,6 +122,7 @@ matters to them. The home page itself focuses on the help offered.
   (`content/images/image2.jpeg`) as the hero backdrop, the owner's portrait
   (`Confident.jpg`) in an arch frame, navy and sunset-peach palette, a slanted edge
   that follows the canal bank. The trail photo (`Image1.jpeg`) is not used.
+- 2026-12-10: Hero portrait changed from `Confident.jpg` to `Casual.jpg`.
 - 2026-12-08: Accessibility is a requirement, not a nice-to-have: at least one
   customer is visually impaired. The site must work with screen readers, keyboard
   only, browser zoom and larger text settings, high-contrast modes, and reduced
